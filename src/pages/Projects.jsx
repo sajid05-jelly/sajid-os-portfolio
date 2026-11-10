@@ -23,6 +23,10 @@ const getTechIcon = (techName) => {
   if (normalized.includes("express")) return "🚂";
   if (normalized.includes("mongo")) return "🍃";
   if (normalized.includes("bootstrap")) return "🟪";
+  if (normalized.includes("webrtc") || normalized.includes("peer") || normalized.includes("signaling")) return "📡";
+  if (normalized.includes("supabase")) return "⚡";
+  if (normalized.includes("qr")) return "📱";
+  if (normalized.includes("vercel")) return "▲";
   return "⚙️";
 };
 
@@ -99,34 +103,37 @@ const Projects = () => {
     },
     { 
       id: "02",
-      title: "Paperino school",
-      fullTitle: "PAPERINO SCHOOL",
-      year: "Ongoing", 
-      type: "Educational Technology Platform",
-      role: "Founder & AI-Augmented Full Stack Developer",
-      duration: "ONGOING",
-      status: "ACTIVE",
-      technologies: "HTML5, CSS3, JavaScript, Firebase, Firestore, AI Integration, Responsive UI/UX",
-      link: "ONGOING",
-      github: "ONGOING",
-      desc: "A student-focused educational platform to centralize study resources, mock tests and AI tools.",
-      longDesc: "Paperino School is a modern educational platform designed for students from 6th to 12th Standard. It brings together textbooks, study materials, previous year question papers, important questions, AI-powered learning tools, mock tests, and exam alerts into a single organized system. The platform helps students learn more effectively, prepare for exams with confidence, and access academic resources anytime, anywhere.",
-      quote: "EMPOWERING STUDENTS, SIMPLIFYING EDUCATION.",
+      title: "Parallel Connect",
+      fullTitle: "PARALLEL CONNECT",
+      year: "2026", 
+      type: "PEER-TO-PEER FILE SHARING PLATFORM",
+      role: "FOUNDER & FULL STACK DEVELOPER",
+      duration: "ONGOING DEVELOPMENT",
+      status: "LIVE",
+      technologies: "JavaScript, React.js, WebRTC, Supabase, QR Code Integration, Real-Time Signaling, Peer-to-Peer Networking, Vercel",
+      link: "https://parallel-connect.vercel.app/",
+      github: "https://github.com/sajid05-jelly/parallel.git",
+      desc: "A modern peer-to-peer file-sharing platform designed to make device-to-device transfers simple, fast, and seamless.",
+      longDesc: "Parallel Connect is a modern peer-to-peer file-sharing platform designed to make device-to-device transfers simple, fast, and seamless. It enables users to connect devices through QR-based pairing and transfer photos, videos, and documents without depending on traditional cloud upload and download workflows.\n\nPowered by WebRTC and Supabase signaling, the platform establishes real-time communication between devices. It features Nearby Mode for local network transfers and internet-based connectivity, along with transfer progress tracking, chunk-based file transmission, connection recovery, and session management.\n\nParallel Connect focuses on creating a seamless cross-device sharing experience with a simple interface and reliable communication architecture.",
+      quote: "DIRECT DEVICE-TO-DEVICE SHARING, POWERED BY WEBRTC & REAL-TIME SIGNALING.",
       highlights: [
-        "Study Materials Repository & Previous Year Question Papers",
-        "AI Question Generator & Online Mock Test System",
-        "Exam Alert & Countdown System",
-        "Firebase Cloud Integration & Multi-Language Support"
+        "01 — QR DEVICE PAIRING: Connect devices quickly through QR-based portal creation and scanning.",
+        "02 — PEER-TO-PEER TRANSFER: Direct device-to-device communication using WebRTC.",
+        "03 — NEARBY MODE: Local network-based device connection and file sharing.",
+        "04 — ANYWHERE CONNECTIVITY: Internet-based device connection and remote file sharing.",
+        "05 — CHUNK-BASED TRANSFER: Efficient file transmission with per-file progress and acknowledgment handling.",
+        "06 — CONNECTION RECOVERY: Improved WebRTC reconnection, ICE recovery, and data channel management.",
+        "07 — CROSS-DEVICE EXPERIENCE: Share photos, videos, and documents across supported devices."
       ],
       bgClass: "bg-gradient-to-br from-[#2E2D2A] via-[#1D1C1B] to-[#0D0C0B] border-t border-l border-white/20 text-[#F5F2EA] shadow-[0_45px_100px_rgba(0,0,0,0.9)] backdrop-blur-xl",
-      image: "/sch.png",
+      image: "/parallel-card.png",
       imgStyle: "absolute bottom-0 left-0 w-full h-[65%] object-cover rounded-b-[40px]",
-      mockBrowserImg: "/app.png",
+      mockBrowserImg: "/parallel-main.png",
       mockCards: [
-        { title: "DASHBOARD", sub: "Admin Panel", img: "/dash.png" },
-        { title: "STANDARDS", sub: "Class Selection", img: "/standards.png" },
-        { title: "BEST UI", sub: "Interactive Nodes", img: "/ui.png" },
-        { title: "ATTRACTIVE ICONS", sub: "Orbital Navigation", img: "/attractive.png" }
+        { title: "QR PAIRING", sub: "Device Connection", img: "/parallel-qr.png" },
+        { title: "FILE SELECTION", sub: "Upload Portal", img: "/parallel-files.png" },
+        { title: "FILE TRANSFER", sub: "WebRTC Data Stream", img: "/parallel-transfer.png" },
+        { title: "COMPLETION", sub: "Transfer Verified", img: "/parallel-complete.png" }
       ]
     },
     { 
@@ -472,7 +479,7 @@ const Projects = () => {
               {p.id === "02" && (
                 <>
                   <div className="mt-2 border border-os-accent bg-os-accent/5 p-2 rounded-sm flex flex-col items-center gap-1.5 animate-fade-in">
-                    <span className="text-[7.5px] text-os-accent font-bold uppercase tracking-widest blink-social">// CLASSROOM METRIC ENGINE</span>
+                    <span className="text-[7.5px] text-os-accent font-bold uppercase tracking-widest blink-social">// P2P SIGNALING ENGINE</span>
                     <div className="flex items-end justify-center gap-2 h-7 py-0.5 w-full max-w-[120px]">
                       <style>{`
                         @keyframes bar-grow {
@@ -492,7 +499,7 @@ const Projects = () => {
                       <div className="w-1.5 bg-os-accent rounded-t-sm bar-node-4" />
                       <div className="w-1.5 bg-os-accent/40 rounded-t-sm bar-node-5" />
                     </div>
-                    <span className="text-[6.5px] text-os-black/50 font-bold uppercase tracking-wide">METRICS RESPONSE : NORMAL</span>
+                    <span className="text-[6.5px] text-os-black/50 font-bold uppercase tracking-wide">WEBRTC DATA CHANNEL : ACTIVE</span>
                   </div>
                 </>
               )}
@@ -627,8 +634,8 @@ const Projects = () => {
               </div>
               <div className="flex justify-between border-b border-os-black/5 pb-1.5">
                 <span className="text-os-black/45">{p.id === "01" ? "TOOLS" : p.id === "02" ? "TOOLS" : (p.id === "03" || p.id === "04" || p.id === "05" || p.id === "06") ? "DESIGN" : "TECHNOLOGIES"}</span>
-                <span className="text-os-accent font-bold uppercase text-right max-w-[200px] truncate">
-                  {p.id === "01" ? "ATS RESUME ANALYZER, PYQS PREDICTOR" : p.id === "02" ? "PYQ PREDICTOR, MOCK TEST" : p.id === "03" ? "FLUID CONCEPT" : p.id === "04" ? "MORPHISM" : p.id === "05" ? "TV IMMERSIVE" : p.id === "06" ? "VIOLET GLASSMORPHISM" : p.technologies}
+                <span className="text-os-accent font-bold uppercase text-right max-w-[280px] truncate">
+                  {p.id === "01" ? "ATS RESUME ANALYZER, PYQS PREDICTOR" : p.id === "02" ? "WEBRTC, SUPABASE, QR CODE, REAL-TIME COMMUNICATION" : p.id === "03" ? "FLUID CONCEPT" : p.id === "04" ? "MORPHISM" : p.id === "05" ? "TV IMMERSIVE" : p.id === "06" ? "VIOLET GLASSMORPHISM" : p.technologies}
                 </span>
               </div>
               <div className="flex justify-between border-b border-os-black/5 pb-1.5">
@@ -950,8 +957,8 @@ const Projects = () => {
               </div>
             )}
 
-            {/* Social channels (WhatsApp and Instagram) for Paperino School */}
-            {(p.id === "01" || p.id === "02") && (
+            {/* Social channels (WhatsApp and Instagram) for Paperino SRM Hub */}
+            {p.id === "01" && (
               <div className="border border-os-black/10 p-2 rounded-sm flex items-center justify-between bg-[#E8E4D9]/5 font-mono text-[8.5px] mt-1.5 animate-fade-in">
                 <div className="flex items-center gap-1.5">
                   <span className="text-os-accent text-[10px]">🌐</span>
