@@ -126,7 +126,7 @@ const Projects = () => {
         "07 — CROSS-DEVICE EXPERIENCE: Share photos, videos, and documents across supported devices."
       ],
       bgClass: "bg-gradient-to-br from-[#2E2D2A] via-[#1D1C1B] to-[#0D0C0B] border-t border-l border-white/20 text-[#F5F2EA] shadow-[0_45px_100px_rgba(0,0,0,0.9)] backdrop-blur-xl",
-      image: "/parallel-card.png",
+      image: "/parallel-thumbnail.jpg",
       imgStyle: "absolute bottom-0 left-0 w-full h-[65%] object-cover rounded-b-[40px]",
       mockBrowserImg: "/parallel-main.png",
       mockCards: [
