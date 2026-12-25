@@ -97,9 +97,8 @@ const Home = () => {
   return (
     <div ref={containerRef} className="w-full h-[100dvh] overflow-hidden pointer-events-auto bg-[#F5F2EA] relative perspective-[1000px]">
       <SEO 
-        title="Home"
-        description="Interactive retro portfolio OS of Mohamed Sajid. Full Stack Web Developer, UI/UX Designer, and Content Creator."
-        keywords="Mohamed Sajid, Sajid OS, Full Stack Developer, React 19, Three.js, Portfolio, Web Developer India"
+        description="Official interactive portfolio of Mohamed Sajid (SAJID OS). Full Stack Web Developer, creator of Paperino & Parallel Connect, UI/UX Designer, Photographer, and Content Creator."
+        keywords="Mohamed Sajid, Mohamed Sajid Portfolio, Sajid OS, Full Stack Developer, React 19 Developer, Three.js Portfolio, Paperino SRM Hub, Parallel Connect, Content Creator India"
         path="/"
       />
 

@@ -355,8 +355,30 @@ const Projects = () => {
   // Render Project Detail View
   if (selectedProject !== null) {
     const p = projectsData[selectedProject];
+    const projectDetailSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: p.fullTitle,
+      description: p.desc,
+      applicationCategory: p.type,
+      operatingSystem: 'Web',
+      author: {
+        '@type': 'Person',
+        name: 'Mohamed Sajid',
+      },
+      ...(p.link && p.link.startsWith('http') ? { url: p.link } : {}),
+    };
+
     return (
       <div className="relative w-full h-full xl:h-full pt-20 xl:pt-[45px] pb-8 px-6 md:px-16 pointer-events-auto overflow-y-auto overflow-x-hidden xl:overflow-y-hidden bg-[#F5F2EA] flex flex-col gap-2 select-none">
+        <SEO
+          title={`${p.title} — Featured Project`}
+          description={p.desc}
+          keywords={`Mohamed Sajid, ${p.title}, ${p.fullTitle}, ${p.technologies}`}
+          path="/projects"
+          image={p.mockBrowserImg || p.image}
+          customSchema={projectDetailSchema}
+        />
         
         {/* Large Background Watermark Text */}
         <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden opacity-[0.03] select-none">
@@ -1013,13 +1035,28 @@ const Projects = () => {
     );
   }
 
+  const projectsListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Featured Projects by Mohamed Sajid',
+    numberOfItems: projectsData.length,
+    itemListElement: projectsData.map((proj, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: proj.fullTitle,
+      description: proj.desc,
+      ...(proj.link && proj.link.startsWith('http') ? { url: proj.link } : {}),
+    })),
+  };
+
   return (
     <div className="relative w-full h-full xl:h-full pt-44 md:pt-28 pb-24 px-6 md:px-16 pointer-events-auto overflow-y-auto overflow-x-hidden xl:overflow-y-hidden bg-[#F5F2EA] flex flex-col justify-start xl:justify-center select-none">
       <SEO 
         title="Featured Web & Software Projects"
-        description="Showcase of full-stack web applications, AI platforms, dashboards, and interactive digital products engineered by Mohamed Sajid."
-        keywords="Mohamed Sajid Projects, Web Applications, React Apps, Full Stack Projects, Portfolio Works, Node.js, Firebase"
+        description="Explore full-stack web applications, AI platforms, and peer-to-peer systems built by Mohamed Sajid: Paperino SRM Hub, Parallel Connect, eBinPay 2.0, and NeuroCare."
+        keywords="Mohamed Sajid Projects, Paperino SRM Hub, Parallel Connect, WebRTC File Sharing, React Apps, Full Stack Projects, eBinPay, NeuroCare"
         path="/projects"
+        customSchema={projectsListSchema}
       />
       
       {/* Large Background Watermark Text */}
